@@ -1,0 +1,8 @@
+backend/state/
+*.db*
+*.sqlite*
+*.env*
+.venv/
+__pycache__/
+.DS_Store
+*.log
