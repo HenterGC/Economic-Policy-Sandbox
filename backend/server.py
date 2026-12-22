@@ -48,7 +48,7 @@ def run(payload:dict,x_policy:str=Header()):
     with closing(sqlite3.connect(db)) as conn, conn:
         old = conn.execute('SELECT id,report FROM simulation_runs WHERE session=? AND request=?',(s,r)).fetchone()
         if old:
-            return f'{old[1]}\nSIM-{old[0]:03}'
+            return f'{old[1]}\n\n存档 SIM-{old[0]:03}'
         history = conn.execute('SELECT id,question,report FROM simulation_runs WHERE session=? ORDER BY id DESC LIMIT 5',(s,)).fetchall()
         if 'report' not in payload and re.search('对比|比较|历史推演|历史方案',q):
             if not history:

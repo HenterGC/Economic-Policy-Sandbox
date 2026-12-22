@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as state:
         response=c.post('/run',json=form)
         assert response.status_code==200
         assert 'SIM-001' in node('提取')(response.text)['result']
-        assert 'SIM-001' in c.post('/run',json=form).json()
+        assert response.json() == c.post('/run',json=form).json()
         assert 'SIM-001' in c.post('/context',json={'session':'demo'}).text
         assert 'SIM-' not in c.post('/context',json={'session':'other'}).text
         with closing(sqlite3.connect(server.db)) as db:
